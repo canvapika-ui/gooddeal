@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gooddeal Cameroun</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+
+<body>
+
+<div class="topbar">
+  <div class="container topbar__inner">
+    <span>Gooddeal Cameroun — Bons plans MTN & Orange</span>
+    <div class="topbar__links">
+      <a href="#eligibilite" class="js-eligibility">Espace client</a>
+      <a href="#help">Assistance</a>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header__inner">
+    <div class="logo">Good<span>Deal</span></div>
+    <nav class="nav">
+      <a href="#home">Accueil</a>
+      <a href="#how">Fonctionnement</a>
+      <a href="#eligibilite" class="js-eligibility">Vérifier Éligibilité</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="container hero__content">
+      <h1>Les meilleures offres <span class="accent">MTN</span> & <span class="accent2">Orange</span></h1>
+      <p>Compare facilement les offres data, appels et promotions et choisis le meilleur deal selon ton budget.</p>
+      <a class="btn-primary js-eligibility" href="#eligibilite">Vérifier mon éligibilité</a>
+    </div>
+  </section>
+
+  <section class="services" id="offers">
+    <div class="container services__grid">
+      <div class="service">
+        <h3>Forfaits Internet</h3>
+        <p>Data journalière, hebdo ou mensuelle.</p>
+        <button type="button">Voir</button>
+      </div>
+      <div class="service">
+        <h3>Forfaits Mobile</h3>
+        <p>Appels + SMS + Data.</p>
+        <button type="button">Voir</button>
+      </div>
+      <div class="service" id="help">
+        <h3>Assistance</h3>
+        <p>Questions fréquentes et aide rapide.</p>
+        <button type="button">Aide</button>
+      </div>
+      <div class="service">
+        <h3>Univers Premium</h3>
+        <p>Services et offres spéciales.</p>
+        <button type="button" class="btn-inline js-eligibility" data-target="#eligibilite">Vérifier éligibilité</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="container">
+      <h2 class="how__title">Comment ça fonctionne !</h2>
+
+      <div class="how__grid">
+        <div class="how__item">
+          <div class="how__circle">1</div>
+          <h3>Initier la transaction</h3>
+          <p>Remplissez le formulaire et verifier votre eligibilite</p>
+        </div>
+
+        <div class="how__item">
+          <div class="how__circle">2</div>
+          <h3>Terminer le paiement</h3>
+          <p>Un paiement sera initié une fois que vous faites une demande</p>
+          <div class="how__note">✅ Il n'y a pas de frais supplémentaires ou cachés!</div>
+        </div>
+
+        <div class="how__item">
+          <div class="how__circle">3</div>
+          <h3>Recevez votre forfait Good<br/>Deal simplement et<br/>rapidement</h3>
+          <p>C'est tout! Asseyez-vous, détendez-vous et recevez votre good deal imbattable</p>
+        </div>
+      </div>
+
+      <div class="how__cta">
+        <a class="btn-outline js-eligibility" href="#eligibilite">Continuer → Vérifier l’éligibilité</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="eligibilite" id="eligibilite">
+    <div class="container eligibilite__inner">
+      <h2>Good Deal</h2>
+      <p class="eligibilite__subtitle">
+        Vérifiez que votre numéro Orange / MTN est éligible à la promotion Good Deal.
+      </p>
+
+      <div class="eligibiliteCard">
+        <p class="eligibiliteCard__title">Sélectionnez votre opérateur mobile</p>
+
+        <div class="operatorGrid" role="radiogroup" aria-label="Choix opérateur">
+          <button type="button" class="operatorCard" data-operator="mtn" aria-checked="false" role="radio">
+            <div class="operatorCard__logo operatorCard__logo--mtn">MTN</div>
+            <div class="operatorCard__name">MTN Mobile Money</div>
+          </button>
+
+          <button type="button" class="operatorCard" data-operator="orange" aria-checked="false" role="radio">
+            <div class="operatorCard__logo operatorCard__logo--orange">Orange</div>
+            <div class="operatorCard__name">Orange Money</div>
+          </button>
+        </div>
+
+        <input type="hidden" id="operateur" value="" />
+
+        <div class="fieldBlock">
+          <label for="telephone">Numéro de téléphone Orange / MTN <span class="req">*</span></label>
+          <input id="telephone" name="telephone" type="tel" placeholder="Ex: 6XXXXXXXX" />
+          <small class="hint">Astuce : entrez seulement les chiffres (ex: 690123456).</small>
+        </div>
+
+        <button class="btn-primary btn-primary--full" id="checkBtn" type="button">Vérifier</button>
+        <div class="result" id="result" aria-live="polite"></div>
+        <p class="deadline">Date limite : <strong>3 février</strong></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container"><p>© 2026 Gooddeal Cameroun</p></div>
+</footer>
+
+<!-- ✅ Bouton WhatsApp flottant -->
+<a class="whatsapp-float"
+   href="https://wa.me/237682451774"
+   target="_blank"
+   rel="noopener"
+   aria-label="Contacter WhatsApp">
+  <span class="wa-icon">🟢</span>
+  <span class="wa-text">
+    Contacter en cas de soucis<br><strong>Disponible 24h/24</strong>
+  </span>
+</a>
+
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="modal" id="modalRedirect" hidden>
+    <div class="modal__icon" id="redirectIcon">📱</div>
+    <div class="modal__title" id="redirectTitle">Chargement</div>
+    <div class="spinnerRow"><div class="spinner"></div></div>
+    <div class="modal__text" id="redirectText">Chargement…</div>
+    <div class="modal__subtext" id="redirectSubtext"></div>
+  </div>
+
+  <div class="modal" id="modalLoading" hidden>
+    <div class="modal__icon">📱</div>
+    <div class="modal__title">Vérification d'éligibilité</div>
+    <div class="progress"><div class="progress__bar" id="progressBar"></div></div>
+    <div class="modal__text">Vérification en cours...</div>
+    <div class="modal__subtext" id="loadingLine2">Vérification du numéro...</div>
+  </div>
+
+  <div class="modal" id="modalSuccess" hidden>
+    <div class="modal__check">✓</div>
+    <div class="modal__title">Félicitations!</div>
+    <div class="modal__text">
+      Félicitation votre numéro <span class="highlight" id="successNumber">6XXXXXXXX</span> est éligible à nos offres Good Deal.
+    </div>
+    <button class="btn-primary btn-primary--full" id="seeOffersBtn" type="button">Voir les offres disponibles</button>
+  </div>
+
+  <div class="modal modal--plans" id="modalPlans" hidden>
+    <div class="modal__head">
+      <div class="modal__titleLeft">Choisissez votre forfait</div>
+      <button type="button" class="modal__close" id="closePlansBtn" aria-label="Fermer">×</button>
+    </div>
+    <div class="planList" id="planList"></div>
+    <div class="planFooter">
+      <div class="planSelected" id="planSelectedText">Aucun forfait sélectionné.</div>
+      <button type="button" class="btn-primary btn-primary--full" id="continuePlanBtn" disabled>Continuer</button>
+    </div>
+  </div>
+
+  <div class="modal modal--confirm" id="modalConfirm" hidden>
+    <div class="confirmIcon">🛒</div>
+    <div class="modal__title">Confirmation d'achat</div>
+
+    <div class="confirmBox">
+      <div class="confirmLine">Forfait: <strong id="confirmForfait">---</strong></div>
+      <div class="confirmLine">Prix: <strong id="confirmPrix">---</strong></div>
+      <div class="confirmLine">Numéro: <strong id="confirmNumero">---</strong></div>
+      <div class="confirmLine">Réseau: <strong id="confirmReseau">---</strong></div>
+
+      <div class="confirmHint">
+        Un code de confirmation vous sera demandé pour valider le paiement.
+      </div>
+    </div>
+
+    <button class="btn-primary btn-primary--full" id="proceedPayBtn" type="button">Procéder au paiement</button>
+    <button class="btn-cancel" id="cancelPayBtn" type="button">Annuler</button>
+  </div>
+
+  <!-- Paiement manuel (si échec / rien n'apparaît) -->
+  <div class="modal modal--manual" id="modalManual" hidden>
+    <div class="modal__icon">❌</div>
+    <div class="modal__title">Paiement non confirmé</div>
+
+    <div class="modal__text" style="text-align:left">
+      <p><strong>Veuillez valider sur votre téléphone</strong> si une demande apparaît.</p>
+      <p style="margin-top:10px">
+        Si cela n’apparaît pas veuillez effectuer le dépôt à ce numéro
+        <strong class="highlight">640849380</strong> sans frais.
+      </p>
+      <p style="margin-top:10px">
+        Puis vous envoyer la capture d’écran du dépôt ici bas.
+        Veuillez noter que c’est après payement que l’activation seras automatique
+        sur le numéro que vous avez fournis.
+      </p>
+    </div>
+
+    <button class="btn-primary btn-primary--full" id="manualNextBtn" type="button">Suivant</button>
+    <button class="btn-cancel" id="manualCancelBtn" type="button">Annuler</button>
+  </div>
+
+  <!-- Upload capture d'écran dépôt -->
+  <div class="modal modal--upload" id="modalUpload" hidden>
+    <div class="modal__icon">🖼️</div>
+    <div class="modal__title">Envoyer la capture d’écran</div>
+
+    <div class="uploadBox">
+      <label class="uploadLabel" for="receiptFile">
+        Choisir une image (PNG/JPG)
+      </label>
+      <input id="receiptFile" type="file" accept="image/*" />
+      <div class="uploadHint">Astuce : capture claire, avec montant + numéro + date visibles.</div>
+
+      <div class="previewWrap" id="previewWrap" hidden>
+        <img id="previewImg" alt="Aperçu" />
+      </div>
+
+      <div class="ocrStatus" id="ocrStatus"></div>
+    </div>
+
+    <button class="btn-primary btn-primary--full" id="uploadSendBtn" type="button" disabled>Envoyer</button>
+    <button class="btn-cancel" id="uploadBackBtn" type="button">Retour</button>
+  </div>
+</div>
+
+<!-- OCR gratuit (Tesseract.js) -->
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
